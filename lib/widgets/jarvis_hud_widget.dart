@@ -851,34 +851,47 @@ class _JarvisHudWidgetState extends State<JarvisHudWidget>
                   ),
                 ),
 
-                // C. Rotating 3D Consciousness Matrix Sphere (Color Cross-fade)
-                Transform.rotate(
-                  angle: _ringsController.value * 2 * math.pi * 0.25,
-                  child: Stack(
-                    children: [
-                      // Cyan Layer (Active when Listening / Idle)
-                      Opacity(
-                        opacity: (1.0 - goldFactor).clamp(0.0, 1.0),
-                        child: Image.asset(
-                          'assets/images/jarvis_core_cyan.png',
-                          width: sphereDiameter,
-                          height: sphereDiameter,
-                          fit: BoxFit.contain,
-                        ),
+                                       // C. Quantron 5-Phase Liquid Plasma Core + Glass Shell
+                      Builder(
+                        builder: (context) {
+                          final String coreAsset = switch (phase) {
+                            JarvisPhase.listening => 'assets/images/quantron/hud_listening.jpg',
+                            JarvisPhase.thinking => 'assets/images/quantron/hud_thinking.jpg',
+                            JarvisPhase.speaking => 'assets/images/quantron/hud_speaking.jpg',
+                            JarvisPhase.executing => 'assets/images/quantron/hud_acting.jpg',
+                            _ => 'assets/images/quantron/hud_idle.jpg',
+                          };
+                          return Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              // Rotating plasma core
+                              Transform.rotate(
+                                angle: _ringsController.value * 2 * math.pi * 0.25,
+                                child: AnimatedSwitcher(
+                                  duration: const Duration(milliseconds: 350),
+                                  child: Image.asset(
+                                    coreAsset,
+                                    key: ValueKey(coreAsset),
+                                    width: sphereDiameter * 0.88,
+                                    height: sphereDiameter * 0.88,
+                                    fit: BoxFit.contain,
+                                    colorBlendMode: BlendMode.screen,
+                                  ),
+                                ),
+                              ),
+                              // Outer 3D glass containment shell
+                              Image.asset(
+                                'assets/images/quantron/hud_shell.jpg',
+                                width: sphereDiameter,
+                                height: sphereDiameter,
+                                fit: BoxFit.contain,
+                                colorBlendMode: BlendMode.screen,
+                              ),
+                            ],
+                          );
+                        },
                       ),
-                      // Gold Layer (Active when Speaking, directly matching jarvi.jpg)
-                      Opacity(
-                        opacity: goldFactor.clamp(0.0, 1.0),
-                        child: Image.asset(
-                          'assets/images/jarvis_core_gold.png',
-                          width: sphereDiameter,
-                          height: sphereDiameter,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                
 
                 // D. Triple-Ring 3D Armillary Gyroscope Orbital Bands
                 Positioned.fill(
