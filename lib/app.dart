@@ -22,6 +22,7 @@ class PrivateAgentApp extends StatefulWidget {
 class _PrivateAgentAppState extends State<PrivateAgentApp> {
   final _settings = SettingsService.instance;
   bool _chargingHudModalOpen = false;
+  bool _showSplash = true;
 
   @override
   void initState() {
@@ -29,6 +30,9 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
     _settings.addListener(_onSettingsChanged);
     ChargingTelemetryService.instance.showCinematicHud
         .addListener(_onChargingHudTriggered);
+    Future.delayed(const Duration(milliseconds: 2200), () {
+      if (mounted) setState(() => _showSplash = false);
+    });
   }
 
   @override
@@ -63,16 +67,38 @@ class _PrivateAgentAppState extends State<PrivateAgentApp> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget mainRoute = _settings.onboardingComplete
+        ? const HomeScreen()
+        : OnboardingScreen(onFinished: () => setState(() {}));
+
     return MaterialApp(
       navigatorKey: PrivateAgentApp.navigatorKey,
-      title: 'PrivateAgent',
+      title: 'Quantron',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: _settings.themeMode,
-      home: _settings.onboardingComplete
-          ? const HomeScreen()
-          : OnboardingScreen(onFinished: () => setState(() {})),
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 450),
+        child: _showSplash ? const _OrsericSplashScreen() : mainRoute,
+      ),
+    );
+  }
+}
+
+class _OrsericSplashScreen extends StatelessWidget {
+  const _OrsericSplashScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SizedBox.expand(
+        child: Image.asset(
+          'assets/images/quantron/splash_orseric.jpg',
+          fit: BoxFit.cover,
+        ),
+      ),
     );
   }
 }
