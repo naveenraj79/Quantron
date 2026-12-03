@@ -163,50 +163,51 @@ class _OverlayAppState extends State<OverlayApp>
                   ),
                 ],
               ),
-                                      child: Stack(
-              alignment: Alignment.center,
-              children: [
-                ClipOval(
-                  child: Transform.rotate(
-                    angle: angle,
-                    child: Image.asset(
-                      'assets/images/quantron/qnode_overlay.jpg',
-                      width: 78,
-                      height: 78,
-                      fit: BoxFit.cover,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  ClipOval(
+                    child: Transform.rotate(
+                      angle: angle,
+                      child: Image.asset(
+                        'assets/images/quantron/qnode_overlay.jpg',
+                        width: 78,
+                        height: 78,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                ),
-                Center(
-                  
-                  child: Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.black.withValues(alpha: 0.8),
-                      border: Border.all(color: color, width: 1.5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: color,
-                          blurRadius: 8,
-                          spreadRadius: 1,
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      isListening
-                          ? Icons.mic
-                          : isComputing
-                              ? Icons.auto_awesome
-                              : Icons.bolt,
-                      color: color,
-                      size: 14,
+                  Center(
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.black.withValues(alpha: 0.8),
+                        border: Border.all(color: color, width: 1.5),
+                        boxShadow: [
+                          BoxShadow(
+                            color: color,
+                            blurRadius: 8,
+                            spreadRadius: 1,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        isListening
+                            ? Icons.mic
+                            : isComputing
+                                ? Icons.auto_awesome
+                                : Icons.bolt,
+                        color: color,
+                        size: 14,
+                      ),
                     ),
                   ),
-                ),
-             ],
-          ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
